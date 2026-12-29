@@ -2303,6 +2303,10 @@
     "app/absentmotion/tts/MeiteiLonModel.kt": {
       "desktop": null,
       "reason": "downloads and checks the Manipuri Android voice ONNX files; other platforms have no Manipuri voice"
+    },
+    "app/absentmotion/tts/MeiteiMayekTransliterator.kt": {
+      "desktop": null,
+      "reason": "converts Roman Manipuri input to Meitei Mayek for the Android voice; other platforms have no Manipuri voice"
     }
   }
 }

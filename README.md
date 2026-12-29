@@ -113,7 +113,7 @@ Audio layers and the sound of video clips, a waveform view, volume, audio effect
 <details>
 <summary><strong>Offline text to speech and auto captions</strong></summary>
 
-**Offline text to speech** with the voices already on the device, plus **Manipuri (Meitei Mayek)** voices on Android with two speakers and 15 styles (the MeiteiLon model is downloaded once, after the app tells you its size), and **auto captions** with on-device speech recognition in 31 languages (whisper.cpp; the speech model is downloaded once, after the app tells you its size).
+**Offline text to speech** with the voices already on the device, plus **Manipuri (Meitei Mayek or Roman script)** voices on Android with two speakers and 15 styles (the MeiteiLon model is downloaded once, after the app tells you its size), and **auto captions** with on-device speech recognition in 31 languages (whisper.cpp; the speech model is downloaded once, after the app tells you its size).
 
 </details>
 

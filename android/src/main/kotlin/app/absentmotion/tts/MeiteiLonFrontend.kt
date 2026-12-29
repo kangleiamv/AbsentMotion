@@ -211,7 +211,7 @@ internal object MeiteiLonFrontend {
 
     fun normalizeText(text: String, finalBreak: Boolean = true): NormalizedText {
         val unknown = HashMap<Char, Int>()
-        var t = cleanCharacters(text)
+        var t = MeiteiMayekTransliterator.transliterate(cleanCharacters(text))
         t = expandNumbers(t)
         for ((sym, words) in SYMBOL_WORDS) t = t.replace(sym, words)
         t = HYPHEN_RE.matcher(t).replaceAll(" ")

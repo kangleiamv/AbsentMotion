@@ -231,7 +231,7 @@ Contents
 
 1. Engine libraries (C and C++): Skia and the libraries it links, whisper.cpp and ggml, RNNoise, ncnn, glslang, the RIFE warp layer, LAME, FFamp with its codec libraries (macOS app: Opus, LAME, mpg123, libvorbis, libogg, OpenAPV, libvpx, dav1d, SVT-AV1; Windows and Linux apps: the same plus libde265, vo-aacenc and OpenCORE AMR, and on Linux libjpeg-turbo and the libva headers; 64-bit Android apps: none), the AppImage runtime (Linux AppImage only), and the video downloader add-on (CPython and yt-dlp, downloaded at run time)
 2. Machine learning models: OpenAI Whisper weights, RIFE and Real-ESRGAN weights, the AI background removal 2.0 model, the DPDFNet and DeepFilterNet3 noise reduction weights, the MI-GAN and LaMa object removal weights, the MobileSAM Split into layers weights, the Spleeter Split Voice and Music weights, the Depth Anything V2 Small depth weights and the MeiteiLon TTS Manipuri voices (all downloaded at run time), the built-in background removal model, the built-in beat model
-3. Kotlin and Compose libraries, including those bundled in the desktop apps (OpenJDK, Compose Desktop, Skiko, kotlinx) and ONNX Runtime for Android
+3. Kotlin and Compose libraries, including those bundled in the desktop apps (OpenJDK, Compose Desktop, Skiko, kotlinx), the meitei-mayek transliteration rules and ONNX Runtime for Android
 4. Fonts, icons and effect thumbnails, and the effect packs downloaded from Community
 5. Appendix: licence texts
 
@@ -820,6 +820,15 @@ ONNX Runtime
 - Copyright: Copyright (c) Microsoft Corporation.
 - URL: https://github.com/microsoft/onnxruntime
 - Used in: Text to Speech on Android when Manipuri (Meitei Mayek) is chosen, to run the MeiteiLon ONNX models on the device. The runtime's telemetry is turned off and its TelemetryInitializer manifest provider is removed.
+
+meitei-mayek transliteration rules
+----------------------------------
+
+- Version: commit 968bc1c5297eb7f812e2495866bafbbeffc6f10a of https://github.com/meiteilon/meitei-mayek (Latin-to-Meitei-Mayek spec 0.2.0, package version 0.3.0).
+- Licence: Apache-2.0.
+- Copyright: see upstream (author: Abhi Sanoujam).
+- URL: https://github.com/meiteilon/meitei-mayek and https://meiteilon.org
+- Used in: Android Text to Speech when Manipuri is chosen: Roman (Latin) text is converted to Unicode Meitei Mayek with a Kotlin port of the package's Latin-to-Meitei-Mayek transliteration rules before the MeiteiLon model runs.
 
 kotlinx.coroutines
 ------------------
