@@ -128,6 +128,22 @@ internal fun VoiceSheet(state: EditorState, onClose: () -> Unit) {
         previewJob = started
     }
 
+    fun pickSpeaker(value: String) {
+        val previewing = previewJob != null
+        previewJob?.cancel()
+        speaker = value
+        rememberChoice()
+        if (previewing) preview()
+    }
+
+    fun pickStyle(value: String) {
+        val previewing = previewJob != null
+        previewJob?.cancel()
+        style = value
+        rememberChoice()
+        if (previewing) preview()
+    }
+
     fun download() {
         if (job != null) return
         message = ""
@@ -211,11 +227,11 @@ internal fun VoiceSheet(state: EditorState, onClose: () -> Unit) {
                     }
                     if (manipuri && speech.manipuriAvailable) {
                         Line(stringResource(R.string.voice_voice)) {
-                            Choices(listOf(stringResource(R.string.voice_female), stringResource(R.string.voice_male)), speakers.indexOf(speaker).coerceAtLeast(0)) { speaker = speakers.getOrElse(it) { "F" } }
+                            Choices(listOf(stringResource(R.string.voice_female), stringResource(R.string.voice_male)), speakers.indexOf(speaker).coerceAtLeast(0)) { pickSpeaker(speakers.getOrElse(it) { "F" }) }
                         }
                         Box {
                             Line(stringResource(R.string.voice_style), Modifier.clickable(enabled = styles.isNotEmpty()) { menu = "style" }) { Picked(style) }
-                            Presence(menu == "style") { ChoiceList(styles, { menu = null }) { style = styles[it] } }
+                            Presence(menu == "style") { ChoiceList(styles, { menu = null }) { pickStyle(styles[it]) } }
                         }
                         Line(stringResource(R.string.voice_speed)) { Steps(speed, 50..200, 10, "$speed%", "%") { speed = it } }
                     } else {

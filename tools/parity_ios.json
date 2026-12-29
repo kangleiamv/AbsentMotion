@@ -251,7 +251,7 @@
     },
     "ui/editor/VoiceSheet.kt": {
       "swift": ["Editor/VoiceSheet.swift"],
-      "hash": "bc9da79215e9"
+      "hash": "bdaebe54d8fe"
     },
     "ui/editor/VolumePanel.kt": {
       "swift": ["Panels/VolumePanel.swift"],
