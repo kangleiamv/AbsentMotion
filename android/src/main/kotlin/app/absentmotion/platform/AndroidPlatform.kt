@@ -15,6 +15,12 @@ import app.absentmotion.R
 import app.absentmotion.audio.SoundCoverSource
 import app.absentmotion.export.exportCheck
 import app.absentmotion.i18n.txt
+import app.absentmotion.tts.MeiteiLonEngine
+import app.absentmotion.tts.MeiteiLonMeta
+import app.absentmotion.tts.MeiteiLonModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 
 import androidx.compose.ui.graphics.asImageBitmap as androidImageBitmap
 import androidx.compose.ui.graphics.luminance
@@ -33,7 +39,6 @@ import androidx.compose.ui.input.pointer.isMetaPressed
 import androidx.compose.ui.input.pointer.isShiftPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import app.absentmotion.library.openableUri
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -534,7 +539,15 @@ class Speech(context: Context) {
     private val ready = kotlinx.coroutines.CompletableDeferred<Boolean>()
     private val tts = android.speech.tts.TextToSpeech(this.context) { ready.complete(it == android.speech.tts.TextToSpeech.SUCCESS) }
     private val pending = java.util.concurrent.ConcurrentHashMap<String, kotlinx.coroutines.CompletableDeferred<Boolean>>()
+    @Volatile private var manipuriClosed = false
+    @Volatile private var engine: MeiteiLonEngine? = null
+    private val engineLoad = Any()
+    @Volatile private var previewTrack: android.media.AudioTrack? = null
     val noVoices = R.string.voice_none_offline
+    val manipuriAvailable: Boolean get() = true
+    val manipuriBytes: Long get() = MeiteiLonModel.totalBytes
+    val manipuriSpeakers: List<String> get() = MeiteiLonMeta.SPEAKERS
+    val manipuriStyles: List<String> get() = MeiteiLonMeta.STYLES
 
     init {
         tts.setOnUtteranceProgressListener(object : android.speech.tts.UtteranceProgressListener() {
@@ -584,11 +597,165 @@ class Speech(context: Context) {
         return androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.files", file)
     }
 
-    fun close() = tts.shutdown()
+    fun manipuriInstalled(): Boolean = MeiteiLonModel.installed(context)
+
+    suspend fun downloadManipuri(progress: (Float) -> Unit) = MeiteiLonModel.download(context, progress)
+
+    private suspend fun manipuriEngine(): MeiteiLonEngine {
+        engine?.takeIf { !manipuriClosed }?.let { return it }
+        return withContext(Dispatchers.IO) {
+            synchronized(engineLoad) {
+                ensureActive()
+                check(!manipuriClosed) { CLOSED }
+                engine?.let { return@synchronized it }
+                exportCheck(MeiteiLonModel.installed(context)) { txt(R.string.ai_model_download_failed) }
+                val created = MeiteiLonEngine(MeiteiLonModel.dir(context))
+                engine = created
+                if (manipuriClosed) {
+                    engine = null
+                    created.close()
+                    error(CLOSED)
+                }
+                created
+            }
+        }
+    }
+
+    private suspend fun synthesizeManipuri(text: String, speaker: String, style: String, lengthScale: Float): FloatArray = withContext(Dispatchers.IO) {
+        val scopeJob = coroutineContext
+        val active = {
+            scopeJob.ensureActive()
+            check(!manipuriClosed) { CLOSED }
+        }
+        active()
+        manipuriEngine().synthesize(text, speaker, style, lengthScale, onProgress = {}, active = active)
+    }
+
+    private fun stopManipuriPreview() {
+        previewTrack?.let { track ->
+            runCatching { track.pause() }
+            runCatching { track.flush() }
+            runCatching { track.stop() }
+        }
+    }
+
+    private suspend fun playManipuri(samples: FloatArray) = withContext(Dispatchers.IO) {
+        ensureActive()
+        check(!manipuriClosed) { CLOSED }
+        if (samples.isEmpty()) return@withContext
+        val rate = MeiteiLonMeta.SAMPLE_RATE
+        val min = android.media.AudioTrack.getMinBufferSize(rate, android.media.AudioFormat.CHANNEL_OUT_MONO, android.media.AudioFormat.ENCODING_PCM_FLOAT)
+        val bytes = maxOf(if (min > 0) min else 0, 16_384)
+        val track = android.media.AudioTrack.Builder()
+            .setAudioAttributes(android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build())
+            .setAudioFormat(android.media.AudioFormat.Builder().setEncoding(android.media.AudioFormat.ENCODING_PCM_FLOAT).setSampleRate(rate).setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO).build())
+            .setBufferSizeInBytes(bytes)
+            .setTransferMode(android.media.AudioTrack.MODE_STREAM)
+            .build()
+        previewTrack = track
+        try {
+            track.play()
+            val chunk = FloatArray(1024)
+            var offset = 0
+            while (offset < samples.size) {
+                ensureActive()
+                check(!manipuriClosed) { CLOSED }
+                val count = minOf(chunk.size, samples.size - offset)
+                for (i in 0 until count) chunk[i] = samples[offset + i].coerceIn(-1f, 1f)
+                var written = 0
+                while (written < count) {
+                    ensureActive()
+                    val n = track.write(chunk, written, count - written, android.media.AudioTrack.WRITE_BLOCKING)
+                    if (n <= 0) return@withContext
+                    written += n
+                }
+                offset += count
+            }
+            val deadline = android.os.SystemClock.elapsedRealtime() + samples.size * 1000L / rate + 5000L
+            while (track.playState == android.media.AudioTrack.PLAYSTATE_PLAYING && track.playbackHeadPosition < samples.size && android.os.SystemClock.elapsedRealtime() < deadline) {
+                ensureActive()
+                check(!manipuriClosed) { CLOSED }
+                kotlinx.coroutines.delay(20)
+            }
+        } finally {
+            if (previewTrack === track) previewTrack = null
+            runCatching { track.stop() }
+            runCatching { track.flush() }
+            runCatching { track.release() }
+        }
+    }
+
+    suspend fun previewManipuri(text: String, speaker: String, style: String, lengthScale: Float) {
+        stopManipuriPreview()
+        val samples = synthesizeManipuri(text, speaker, style, lengthScale)
+        playManipuri(samples)
+    }
+
+    suspend fun toFileManipuri(text: String, speaker: String, style: String, lengthScale: Float): Uri {
+        stopManipuriPreview()
+        val samples = synthesizeManipuri(text, speaker, style, lengthScale)
+        return withContext(Dispatchers.IO) {
+            ensureActive()
+            check(!manipuriClosed) { CLOSED }
+            val file = app.absentmotion.ai.aiFile(context, "wav")
+            try {
+                writeManipuriWav(file, samples)
+                androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.files", file)
+            } catch (e: Throwable) {
+                file.delete()
+                throw e
+            }
+        }
+    }
+
+    private fun writeManipuriWav(file: java.io.File, samples: FloatArray) {
+        val dataBytes = samples.size * 2
+        val header = java.nio.ByteBuffer.allocate(44).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        header.put("RIFF".toByteArray(Charsets.US_ASCII))
+        header.putInt(36 + dataBytes)
+        header.put("WAVE".toByteArray(Charsets.US_ASCII))
+        header.put("fmt ".toByteArray(Charsets.US_ASCII))
+        header.putInt(16)
+        header.putShort(1.toShort())
+        header.putShort(1.toShort())
+        header.putInt(MeiteiLonMeta.SAMPLE_RATE)
+        header.putInt(MeiteiLonMeta.SAMPLE_RATE * 2)
+        header.putShort(2.toShort())
+        header.putShort(16.toShort())
+        header.put("data".toByteArray(Charsets.US_ASCII))
+        header.putInt(dataBytes)
+        java.io.BufferedOutputStream(java.io.FileOutputStream(file)).use { out ->
+            out.write(header.array())
+            val buffer = java.nio.ByteBuffer.allocate(8192 * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+            var offset = 0
+            while (offset < samples.size) {
+                val count = minOf(8192, samples.size - offset)
+                buffer.clear()
+                for (i in 0 until count) {
+                    val value = Math.round(samples[offset + i].toDouble() * 32768.0).coerceIn(-32768L, 32767L).toInt()
+                    buffer.putShort(value.toShort())
+                }
+                out.write(buffer.array(), 0, count * 2)
+                offset += count
+            }
+        }
+        check(file.length() == 44L + dataBytes) { "Could not save the voice" }
+    }
+
+    fun close() {
+        manipuriClosed = true
+        stopManipuriPreview()
+        engine?.let { loaded ->
+            engine = null
+            loaded.close()
+        }
+        tts.shutdown()
+    }
 
     companion object {
         val MAX_CHARS = android.speech.tts.TextToSpeech.getMaxSpeechInputLength()
         private const val START_MS = 60_000L
+        private const val CLOSED = "The voice has been closed"
     }
 }
 

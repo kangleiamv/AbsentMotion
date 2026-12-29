@@ -1736,6 +1736,12 @@
     <string name="voice_making">Đang tạo giọng nói…</string>
     <string name="voice_preview">Xem trước</string>
     <string name="voice_add">Thêm</string>
+    <string name="voice_engine">Trình xử lý</string>
+    <string name="voice_device">Giọng nói của thiết bị</string>
+    <string name="voice_manipuri">Manipuri (Meitei Mayek)</string>
+    <string name="voice_style">Kiểu</string>
+    <string name="voice_female">Nữ</string>
+    <string name="voice_male">Nam</string>
     <string name="audio_record">Ghi âm</string>
     <string name="audio_record_retake">Ghi lại</string>
     <string name="audio_record_permission">Hãy cho phép truy cập micrô để ghi âm.</string>

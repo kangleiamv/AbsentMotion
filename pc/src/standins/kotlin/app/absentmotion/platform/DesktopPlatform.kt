@@ -386,9 +386,17 @@ internal fun captionDownloadDescription(context: Context, name: String, bytes: L
 
 class Speech(private val context: Context) {
     val noVoices: Int get() = app.absentmotion.desk.DeskSpeech.noVoices
+    val manipuriAvailable: Boolean get() = false
+    val manipuriBytes: Long get() = 0L
+    val manipuriSpeakers: List<String> get() = emptyList()
+    val manipuriStyles: List<String> get() = emptyList()
     suspend fun voices(): List<app.absentmotion.ui.editor.SpeechVoice> = app.absentmotion.desk.DeskSpeech.voices()
     fun preview(text: String, voice: app.absentmotion.ui.editor.SpeechVoice, rate: Float, pitch: Float) = app.absentmotion.desk.DeskSpeech.preview(text, voice, rate, pitch)
     suspend fun toFile(text: String, voice: app.absentmotion.ui.editor.SpeechVoice, rate: Float, pitch: Float): Uri = app.absentmotion.desk.DeskSpeech.toFile(text, voice, rate, pitch, app.absentmotion.ai.aiFile(context, "wav"))
+    fun manipuriInstalled(): Boolean = false
+    suspend fun downloadManipuri(progress: (Float) -> Unit) {}
+    suspend fun previewManipuri(text: String, speaker: String, style: String, lengthScale: Float) { error("Manipuri text to speech is Android only") }
+    suspend fun toFileManipuri(text: String, speaker: String, style: String, lengthScale: Float): Uri = error("Manipuri text to speech is Android only")
     fun close() = app.absentmotion.desk.DeskSpeech.stop()
     companion object { val MAX_CHARS = 4000 }
 }

@@ -1851,6 +1851,12 @@
     <string name="voice_making">جارٍ إنشاء الصوت…</string>
     <string name="voice_preview">معاينة</string>
     <string name="voice_add">إضافة</string>
+    <string name="voice_engine">المحرك</string>
+    <string name="voice_device">أصوات الجهاز</string>
+    <string name="voice_manipuri">المانيبورية (Meitei Mayek)</string>
+    <string name="voice_style">النمط</string>
+    <string name="voice_female">أنثى</string>
+    <string name="voice_male">ذكر</string>
     <string name="audio_record">تسجيل</string>
     <string name="audio_record_retake">إعادة التسجيل</string>
     <string name="audio_record_permission">اسمح بالوصول إلى الميكروفون لتسجيل الصوت.</string>

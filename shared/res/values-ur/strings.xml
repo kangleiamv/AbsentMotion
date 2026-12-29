@@ -1759,6 +1759,12 @@
     <string name="voice_making">وائس بن رہی ہے…</string>
     <string name="voice_preview">پری ویو</string>
     <string name="voice_add">شامل کریں</string>
+    <string name="voice_engine">انجن</string>
+    <string name="voice_device">ڈیوائس کی آوازیں</string>
+    <string name="voice_manipuri">منی پوری (میتئی مائیک)</string>
+    <string name="voice_style">اسٹائل</string>
+    <string name="voice_female">عورت</string>
+    <string name="voice_male">مرد</string>
     <string name="audio_record">ریکارڈ</string>
     <string name="audio_record_retake">دوبارہ ریکارڈ</string>
     <string name="audio_record_permission">آڈیو ریکارڈ کرنے کے لیے مائیکروفون تک رسائی کی اجازت دیں۔</string>

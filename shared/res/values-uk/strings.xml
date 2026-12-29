@@ -1805,6 +1805,12 @@
     <string name="voice_making">Створення голосу…</string>
     <string name="voice_preview">Попередній перегляд</string>
     <string name="voice_add">Додати</string>
+    <string name="voice_engine">Рушій</string>
+    <string name="voice_device">Голоси пристрою</string>
+    <string name="voice_manipuri">Маніпурі (мейтей-маєк)</string>
+    <string name="voice_style">Стиль</string>
+    <string name="voice_female">Жіночий</string>
+    <string name="voice_male">Чоловічий</string>
     <string name="audio_record">Запис</string>
     <string name="audio_record_retake">Перезаписати</string>
     <string name="audio_record_permission">Дозвольте доступ до мікрофона, щоб записувати звук.</string>

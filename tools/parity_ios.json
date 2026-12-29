@@ -251,7 +251,7 @@
     },
     "ui/editor/VoiceSheet.kt": {
       "swift": ["Editor/VoiceSheet.swift"],
-      "hash": "873f8daaddc7"
+      "hash": "7b97a5978bf9"
     },
     "ui/editor/VolumePanel.kt": {
       "swift": ["Panels/VolumePanel.swift"],
@@ -730,6 +730,7 @@
     "help_unavailable": "Android opens the help in a browser it may not have; the iPhone always has Safari",
     "Android folder picker for cloud storage; iPhone links folders through the Files picker, which has cloud folders itself": ["media_drive_add_folder", "media_drive_cannot_open"],
     "Android text-to-speech engines; the iPhone lists its own voices by name": ["platform_error_tts_unavailable", "platform_error_voice", "platform_voice_name"],
+    "Manipuri voices are Android only; the iPhone sheet lists its own voices by name": ["voice_device", "voice_engine", "voice_female", "voice_male", "voice_manipuri", "voice_style"],
     "project_link_open_with": "lets Android choose between two installed apps for the same link; the iPhone app is not registered for that website",
     "the iPhone camera is the system camera with its own texts, flash and switch; the self-timer is added to it in Core/Native.swift": ["camera_access", "camera_allow", "camera_auto", "camera_close", "camera_discard_text", "camera_discard_title", "camera_error_photo", "camera_error_save_photo", "camera_error_save_video", "camera_error_start_recording", "camera_flash", "camera_keep_recording", "camera_off", "camera_on", "camera_permission_explain", "camera_photo", "camera_switch", "camera_take_photo", "camera_video", "no_camera_was_found_on_this", "no_sound_microphone_access_is_off"]
   },

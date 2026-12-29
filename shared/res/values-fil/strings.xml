@@ -1759,6 +1759,12 @@
     <string name="voice_making">Ginagawa ang boses…</string>
     <string name="voice_preview">Preview</string>
     <string name="voice_add">Idagdag</string>
+    <string name="voice_engine">Engine</string>
+    <string name="voice_device">Mga boses ng device</string>
+    <string name="voice_manipuri">Manipuri (Meitei Mayek)</string>
+    <string name="voice_style">Estilo</string>
+    <string name="voice_female">Babae</string>
+    <string name="voice_male">Lalaki</string>
     <string name="audio_record">I-record</string>
     <string name="audio_record_retake">Ulitin</string>
     <string name="audio_record_permission">Payagan ang access sa mikropono para makapag-record ng audio.</string>

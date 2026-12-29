@@ -1782,6 +1782,12 @@
     <string name="voice_making">A criar a voz…</string>
     <string name="voice_preview">Ouvir</string>
     <string name="voice_add">Adicionar</string>
+    <string name="voice_engine">Motor</string>
+    <string name="voice_device">Vozes do dispositivo</string>
+    <string name="voice_manipuri">Manipuri (Meitei Mayek)</string>
+    <string name="voice_style">Estilo</string>
+    <string name="voice_female">Feminina</string>
+    <string name="voice_male">Masculina</string>
     <string name="audio_record">Gravar</string>
     <string name="audio_record_retake">Regravar</string>
     <string name="audio_record_permission">Permita o acesso ao microfone para gravar áudio.</string>

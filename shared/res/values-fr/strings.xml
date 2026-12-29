@@ -1782,6 +1782,12 @@
     <string name="voice_making">Génération de la voix…</string>
     <string name="voice_preview">Aperçu</string>
     <string name="voice_add">Ajouter</string>
+    <string name="voice_engine">Moteur</string>
+    <string name="voice_device">Voix de l\'appareil</string>
+    <string name="voice_manipuri">Manipuri (Meitei Mayek)</string>
+    <string name="voice_style">Style</string>
+    <string name="voice_female">Féminine</string>
+    <string name="voice_male">Masculine</string>
     <string name="audio_record">Enregistrer</string>
     <string name="audio_record_retake">Recommencer</string>
     <string name="audio_record_permission">Autorisez l’accès au microphone pour enregistrer du son.</string>

@@ -1759,6 +1759,12 @@
     <string name="voice_making">در حال ساخت صدا…</string>
     <string name="voice_preview">پیش‌نمایش</string>
     <string name="voice_add">افزودن</string>
+    <string name="voice_engine">موتور</string>
+    <string name="voice_device">صداهای دستگاه</string>
+    <string name="voice_manipuri">مانیپوری (میتی مایک)</string>
+    <string name="voice_style">سبک</string>
+    <string name="voice_female">زن</string>
+    <string name="voice_male">مرد</string>
     <string name="audio_record">ضبط</string>
     <string name="audio_record_retake">ضبط دوباره</string>
     <string name="audio_record_permission">برای ضبط صدا اجازهٔ دسترسی به میکروفون را بدهید.</string>

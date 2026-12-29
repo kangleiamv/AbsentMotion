@@ -1805,6 +1805,12 @@
     <string name="voice_making">Создание озвучки…</string>
     <string name="voice_preview">Прослушать</string>
     <string name="voice_add">Добавить</string>
+    <string name="voice_engine">Движок</string>
+    <string name="voice_device">Голоса устройства</string>
+    <string name="voice_manipuri">Манипури (мейтей-майек)</string>
+    <string name="voice_style">Стиль</string>
+    <string name="voice_female">Женский</string>
+    <string name="voice_male">Мужской</string>
     <string name="audio_record">Запись</string>
     <string name="audio_record_retake">Переписать</string>
     <string name="audio_record_permission">Разрешите доступ к микрофону, чтобы записывать звук.</string>

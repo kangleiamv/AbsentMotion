@@ -701,7 +701,7 @@
       "windows": "untested",
       "linux": "untested",
       "ios": "untested",
-      "note": "macOS say, Windows SAPI through PowerShell, Linux espeak-ng; Mac tested (DeskSpeechTest)"
+      "note": "macOS say, Windows SAPI through PowerShell, Linux espeak-ng; Mac tested (DeskSpeechTest); Android also has Manipuri (Meitei Mayek) voices with a model downloaded once"
     },
     {
       "id": "add.text",
@@ -2287,6 +2287,22 @@
       "desktop": null,
       "feature": "home.crash_logs",
       "reason": "Android keeps no ANR trace on some phones, so a watchdog saves where the screen was stuck for the next ANR entry; computers have no ANR reports"
+    },
+    "app/absentmotion/tts/MeiteiLonEngine.kt": {
+      "desktop": null,
+      "reason": "runs the MeiteiLon Manipuri speech ONNX graphs on Android; computers and the iPhone use their system speech engines and have no Manipuri voice"
+    },
+    "app/absentmotion/tts/MeiteiLonFrontend.kt": {
+      "desktop": null,
+      "reason": "Meitei Mayek text normalizer and tokenizer for the Manipuri Android voice; other platforms have no Manipuri voice"
+    },
+    "app/absentmotion/tts/MeiteiLonMeta.kt": {
+      "desktop": null,
+      "reason": "symbols, speakers, styles and mel statistics of the Manipuri Android voice model"
+    },
+    "app/absentmotion/tts/MeiteiLonModel.kt": {
+      "desktop": null,
+      "reason": "downloads and checks the Manipuri Android voice ONNX files; other platforms have no Manipuri voice"
     }
   }
 }

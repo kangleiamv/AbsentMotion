@@ -210,6 +210,10 @@ fun captionDownloadDescription(context: Context, name: String, bytes: Long) =
 
 class Speech(private val context: Context) {
     val noVoices: Int get() = app.absentmotion.R.string.voice_none_offline
+    val manipuriAvailable: Boolean get() = false
+    val manipuriBytes: Long get() = 0L
+    val manipuriSpeakers: List<String> get() = emptyList()
+    val manipuriStyles: List<String> get() = emptyList()
     private val native get() = app.absentmotion.ios.IosHost.native
     suspend fun voices(): List<app.absentmotion.ui.editor.SpeechVoice> = native?.speechVoices().orEmpty().mapNotNull { row ->
         row.split('\t').takeIf { it.size >= 3 }?.let { app.absentmotion.ui.editor.SpeechVoice(it[0], it[1], it[2]) }
@@ -222,6 +226,10 @@ class Speech(private val context: Context) {
         if (!done.await() || !file.isFile || file.length() == 0L) throw java.io.IOException("Text to Speech made no sound")
         return Uri.fromFile(file)
     }
+    fun manipuriInstalled(): Boolean = false
+    suspend fun downloadManipuri(progress: (Float) -> Unit) {}
+    suspend fun previewManipuri(text: String, speaker: String, style: String, lengthScale: Float) { error("Manipuri text to speech is Android only") }
+    suspend fun toFileManipuri(text: String, speaker: String, style: String, lengthScale: Float): Uri = error("Manipuri text to speech is Android only")
     fun close() { native?.stopSpeaking() }
     companion object { val MAX_CHARS = 4000 }
 }

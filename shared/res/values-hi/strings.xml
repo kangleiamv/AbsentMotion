@@ -1759,6 +1759,12 @@
     <string name="voice_making">वॉइस बनाई जा रही है…</string>
     <string name="voice_preview">प्रीव्यू</string>
     <string name="voice_add">जोड़ें</string>
+    <string name="voice_engine">इंजन</string>
+    <string name="voice_device">डिवाइस की आवाज़ें</string>
+    <string name="voice_manipuri">मणिपुरी (मेइतेई मायेक)</string>
+    <string name="voice_style">स्टाइल</string>
+    <string name="voice_female">महिला</string>
+    <string name="voice_male">पुरुष</string>
     <string name="audio_record">रिकॉर्ड</string>
     <string name="audio_record_retake">दोबारा रिकॉर्ड करें</string>
     <string name="audio_record_permission">ऑडियो रिकॉर्ड करने के लिए माइक्रोफ़ोन की अनुमति दें।</string>

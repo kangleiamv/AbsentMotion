@@ -1759,6 +1759,12 @@
     <string name="voice_making">వాయిస్ తయారవుతోంది…</string>
     <string name="voice_preview">ప్రివ్యూ</string>
     <string name="voice_add">జోడించు</string>
+    <string name="voice_engine">ఇంజిన్</string>
+    <string name="voice_device">పరికర వాయిస్‌లు</string>
+    <string name="voice_manipuri">మణిపురి (మీతేయ్ మాయేక్)</string>
+    <string name="voice_style">స్టైల్</string>
+    <string name="voice_female">స్త్రీ</string>
+    <string name="voice_male">పురుషుడు</string>
     <string name="audio_record">రికార్డ్</string>
     <string name="audio_record_retake">మళ్లీ రికార్డ్</string>
     <string name="audio_record_permission">ఆడియో రికార్డ్ చేయడానికి మైక్ అనుమతి ఇవ్వండి.</string>

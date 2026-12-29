@@ -262,6 +262,7 @@ dependencies {
     implementation("androidx.exifinterface:exifinterface:1.4.2")
     implementation("androidx.profileinstaller:profileinstaller:1.4.0")
     implementation("com.google.zxing:core:3.5.4")
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
     implementation("org.brotli:dec:0.1.2")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")

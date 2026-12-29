@@ -230,8 +230,8 @@ This list was written by hand on 2026-10-18 from the build files and the vendore
 Contents
 
 1. Engine libraries (C and C++): Skia and the libraries it links, whisper.cpp and ggml, RNNoise, ncnn, glslang, the RIFE warp layer, LAME, FFamp with its codec libraries (macOS app: Opus, LAME, mpg123, libvorbis, libogg, OpenAPV, libvpx, dav1d, SVT-AV1; Windows and Linux apps: the same plus libde265, vo-aacenc and OpenCORE AMR, and on Linux libjpeg-turbo and the libva headers; 64-bit Android apps: none), the AppImage runtime (Linux AppImage only), and the video downloader add-on (CPython and yt-dlp, downloaded at run time)
-2. Machine learning models: OpenAI Whisper weights, RIFE and Real-ESRGAN weights, the AI background removal 2.0 model, the DPDFNet and DeepFilterNet3 noise reduction weights, the MI-GAN and LaMa object removal weights, the MobileSAM Split into layers weights, the Spleeter Split Voice and Music weights and the Depth Anything V2 Small depth weights (all downloaded at run time), the built-in background removal model, the built-in beat model
-3. Kotlin and Compose libraries, including those bundled in the desktop apps (OpenJDK, Compose Desktop, Skiko, kotlinx)
+2. Machine learning models: OpenAI Whisper weights, RIFE and Real-ESRGAN weights, the AI background removal 2.0 model, the DPDFNet and DeepFilterNet3 noise reduction weights, the MI-GAN and LaMa object removal weights, the MobileSAM Split into layers weights, the Spleeter Split Voice and Music weights, the Depth Anything V2 Small depth weights and the MeiteiLon TTS Manipuri voices (all downloaded at run time), the built-in background removal model, the built-in beat model
+3. Kotlin and Compose libraries, including those bundled in the desktop apps (OpenJDK, Compose Desktop, Skiko, kotlinx) and ONNX Runtime for Android
 4. Fonts, icons and effect thumbnails, and the effect packs downloaded from Community
 5. Appendix: licence texts
 
@@ -761,6 +761,16 @@ Beat model (built in)
 - URL: https://github.com/CPJKU/beat_this
 - Used in: Beats and Beat Link. It runs on the device and nothing is downloaded.
 
+MeiteiLon TTS Manipuri voice models (ONNX)
+------------------------------------------
+
+- Version: the browser ONNX export of the MeiteiLon TTS system, text.onnx (27,778,613 bytes, SHA-256 f66d81bac1c6476d60409748fc6ce902380c271cae3f2b27b5898fe03d975d17), prosody.onnx (14,658,473 bytes, SHA-256 cf62072fe4da5cdbe537d28404f70b7fe786c1df261301af3667a8f203b3be36), flow.onnx (51,805,554 bytes, SHA-256 7a75a4bbb0dd67986024fa85ca6b01ba72fa02f3fe51fb303aa412ff2799ac8d) and vocoder.onnx (228,191,718 bytes, SHA-256 cf2bf228a452e02c8a83d754af5f223f2388cec7607eab7023bfcce3e11c8da8), from https://huggingface.co/Chingkheinganba/meiteilon-tts-web at revision 5258d7bb5372d8c6f7f12a0bc315a468d1f486c5. The frontend and synthesis graph were reimplemented in Kotlin for AbsentMotion (android/src/main/kotlin/app/absentmotion/tts/), following the reference code at https://github.com/chingkheinganba231005/Manipuri-TTS at commit afd13aad20ba2b36455b202c8b1867a56fbb15e3; no Python package is included.
+- Licence: MIT for the MeiteiLon code, tone lexicon and released weights (text in appendix A.42); MIT for NVIDIA's BigVGAN-v2 vocoder used by the model (text in appendix A.43).
+- Copyright: Copyright (c) 2026 Chingkheinganba Raj Kumar (MeiteiLon TTS); Copyright (c) 2024 NVIDIA CORPORATION (BigVGAN-v2).
+- URL: https://github.com/chingkheinganba231005/Manipuri-TTS and https://huggingface.co/Chingkheinganba/meiteilon-tts-web
+- Used in: Text to Speech on Android when Manipuri (Meitei Mayek) is chosen. The models are not part of the app: they are downloaded the first time Manipuri is chosen, after the app has shown their size (322,434,358 bytes in total), and each file is checked against its SHA-256.
+- Training data and credits: trained on the Manipuri part of Rasa (https://huggingface.co/datasets/ai4bharat/Rasa) by AI4Bharat, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): two speakers, 51 hours of studio recordings. MeiteiLon-BERT also uses Manipuri Wikipedia (CC BY-SA). Tone names follow ManiTo (Devi and Das, ICON 2021).
+
 3. KOTLIN AND COMPOSE LIBRARIES
 -------------------------------
 
@@ -801,6 +811,15 @@ Brotli decoder
 - Copyright: Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
 - URL: https://github.com/google/brotli
 - Used in: opening WOFF2 fonts that a user imports, on Android and desktop.
+
+ONNX Runtime
+------------
+
+- Version: 1.32.0 (com.microsoft.onnxruntime:onnxruntime-android, Microsoft's Java and native runtime for ONNX models; the Android AAR carries native libraries for arm64-v8a, armeabi-v7a, x86 and x86_64).
+- Licence: MIT (text in appendix A.41).
+- Copyright: Copyright (c) Microsoft Corporation.
+- URL: https://github.com/microsoft/onnxruntime
+- Used in: Text to Speech on Android when Manipuri (Meitei Mayek) is chosen, to run the MeiteiLon ONNX models on the device. The runtime's telemetry is turned off and its TelemetryInitializer manifest provider is removed.
 
 kotlinx.coroutines
 ------------------
@@ -4357,6 +4376,51 @@ From `LICENSE` of https://github.com/CPJKU/beat_this at commit `b95c8ab0c58c2d9f
 MIT License
 
 Copyright (c) 2024 Institute of Computational Perception, JKU Linz, Austria
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+### A.41 ONNX Runtime (MIT)
+
+From `LICENSE` of https://github.com/microsoft/onnxruntime at tag `v1.32.0`.
+
+MIT License
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+### A.42 MeiteiLon TTS (MIT)
+
+From `LICENSE` of https://github.com/chingkheinganba231005/Manipuri-TTS at commit `afd13aad20ba2b36455b202c8b1867a56fbb15e3`.
+
+MIT License
+
+Copyright (c) 2026 Chingkheinganba Raj Kumar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+### A.43 BigVGAN (MIT)
+
+From `LICENSE` of https://github.com/NVIDIA/BigVGAN (BigVGAN-v2 vocoder used by MeiteiLon TTS).
+
+MIT License
+
+Copyright (c) 2024 NVIDIA CORPORATION.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 

@@ -1759,6 +1759,12 @@
     <string name="voice_making">குரல் உருவாகிறது…</string>
     <string name="voice_preview">ப்ரீவியூ</string>
     <string name="voice_add">சேர்</string>
+    <string name="voice_engine">இன்ஜின்</string>
+    <string name="voice_device">சாதனக் குரல்கள்</string>
+    <string name="voice_manipuri">மணிப்பூரி (மெய்தேய் மாயேக்)</string>
+    <string name="voice_style">ஸ்டைல்</string>
+    <string name="voice_female">பெண்</string>
+    <string name="voice_male">ஆண்</string>
     <string name="audio_record">ரெக்கார்டு</string>
     <string name="audio_record_retake">மீண்டும் எடு</string>
     <string name="audio_record_permission">ஆடியோ பதிவு செய்ய மைக்ரோஃபோன் அனுமதி தரவும்.</string>

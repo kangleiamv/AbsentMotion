@@ -1759,6 +1759,12 @@
     <string name="voice_making">Stem maken…</string>
     <string name="voice_preview">Voorbeeld</string>
     <string name="voice_add">Toevoegen</string>
+    <string name="voice_engine">Engine</string>
+    <string name="voice_device">Apparaatstemmen</string>
+    <string name="voice_manipuri">Manipuri (Meitei Mayek)</string>
+    <string name="voice_style">Stijl</string>
+    <string name="voice_female">Vrouw</string>
+    <string name="voice_male">Man</string>
     <string name="audio_record">Opnemen</string>
     <string name="audio_record_retake">Opnieuw opnemen</string>
     <string name="audio_record_permission">Sta microfoontoegang toe om audio op te nemen.</string>

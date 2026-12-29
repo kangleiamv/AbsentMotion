@@ -1736,6 +1736,12 @@
     <string name="voice_making">正在產生語音…</string>
     <string name="voice_preview">預覽</string>
     <string name="voice_add">新增</string>
+    <string name="voice_engine">引擎</string>
+    <string name="voice_device">裝置語音</string>
+    <string name="voice_manipuri">曼尼普爾語（梅泰文）</string>
+    <string name="voice_style">樣式</string>
+    <string name="voice_female">女</string>
+    <string name="voice_male">男</string>
     <string name="audio_record">錄音</string>
     <string name="audio_record_retake">重錄</string>
     <string name="audio_record_permission">請允許存取麥克風以錄製聲音。</string>

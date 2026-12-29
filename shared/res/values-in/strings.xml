@@ -1736,6 +1736,12 @@
     <string name="voice_making">Membuat suara…</string>
     <string name="voice_preview">Pratinjau</string>
     <string name="voice_add">Tambahkan</string>
+    <string name="voice_engine">Mesin</string>
+    <string name="voice_device">Suara perangkat</string>
+    <string name="voice_manipuri">Manipuri (Meitei Mayek)</string>
+    <string name="voice_style">Gaya</string>
+    <string name="voice_female">Wanita</string>
+    <string name="voice_male">Pria</string>
     <string name="audio_record">Rekam</string>
     <string name="audio_record_retake">Rekam ulang</string>
     <string name="audio_record_permission">Izinkan akses mikrofon untuk merekam suara.</string>

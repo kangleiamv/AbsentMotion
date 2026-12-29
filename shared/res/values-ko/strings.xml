@@ -1736,6 +1736,12 @@
     <string name="voice_making">음성 생성 중…</string>
     <string name="voice_preview">미리보기</string>
     <string name="voice_add">추가</string>
+    <string name="voice_engine">엔진</string>
+    <string name="voice_device">기기 음성</string>
+    <string name="voice_manipuri">마니푸리어(메이테이 문자)</string>
+    <string name="voice_style">스타일</string>
+    <string name="voice_female">여성</string>
+    <string name="voice_male">남성</string>
     <string name="audio_record">녹음</string>
     <string name="audio_record_retake">다시 녹음</string>
     <string name="audio_record_permission">소리를 녹음하려면 마이크 접근을 허용하세요.</string>

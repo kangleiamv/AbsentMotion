@@ -1736,6 +1736,12 @@
     <string name="voice_making">音声を作成中…</string>
     <string name="voice_preview">プレビュー</string>
     <string name="voice_add">追加</string>
+    <string name="voice_engine">エンジン</string>
+    <string name="voice_device">端末の音声</string>
+    <string name="voice_manipuri">マニプル語（メイテイ文字）</string>
+    <string name="voice_style">スタイル</string>
+    <string name="voice_female">女性</string>
+    <string name="voice_male">男性</string>
     <string name="audio_record">録音</string>
     <string name="audio_record_retake">撮り直し</string>
     <string name="audio_record_permission">音声を録音するには、マイクへのアクセスを許可してください。</string>

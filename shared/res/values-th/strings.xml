@@ -1736,6 +1736,12 @@
     <string name="voice_making">กำลังสร้างเสียง…</string>
     <string name="voice_preview">ตัวอย่าง</string>
     <string name="voice_add">เพิ่ม</string>
+    <string name="voice_engine">เอนจิน</string>
+    <string name="voice_device">เสียงของอุปกรณ์</string>
+    <string name="voice_manipuri">มณีปุรี (Meitei Mayek)</string>
+    <string name="voice_style">สไตล์</string>
+    <string name="voice_female">หญิง</string>
+    <string name="voice_male">ชาย</string>
     <string name="audio_record">บันทึกเสียง</string>
     <string name="audio_record_retake">อัดใหม่</string>
     <string name="audio_record_permission">อนุญาตการเข้าถึงไมโครโฟนเพื่อบันทึกเสียง</string>

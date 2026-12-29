@@ -1782,6 +1782,12 @@
     <string name="voice_making">Se creează vocea…</string>
     <string name="voice_preview">Previzualizare</string>
     <string name="voice_add">Adaugă</string>
+    <string name="voice_engine">Motor</string>
+    <string name="voice_device">Voci ale dispozitivului</string>
+    <string name="voice_manipuri">Manipuri (Meitei Mayek)</string>
+    <string name="voice_style">Stil</string>
+    <string name="voice_female">Feminin</string>
+    <string name="voice_male">Masculin</string>
     <string name="audio_record">Înregistrare</string>
     <string name="audio_record_retake">Trage din nou</string>
     <string name="audio_record_permission">Permite accesul la microfon ca să înregistrezi sunet.</string>

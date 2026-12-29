@@ -1759,6 +1759,12 @@
     <string name="voice_making">ভয়েস তৈরি হচ্ছে…</string>
     <string name="voice_preview">প্রিভিউ</string>
     <string name="voice_add">যোগ করুন</string>
+    <string name="voice_engine">ইঞ্জিন</string>
+    <string name="voice_device">ডিভাইসের ভয়েস</string>
+    <string name="voice_manipuri">মণিপুরি (মেইতেই মায়েক)</string>
+    <string name="voice_style">স্টাইল</string>
+    <string name="voice_female">মহিলা</string>
+    <string name="voice_male">পুরুষ</string>
     <string name="audio_record">রেকর্ড</string>
     <string name="audio_record_retake">আবার রেকর্ড</string>
     <string name="audio_record_permission">অডিও রেকর্ড করতে মাইক্রোফোনের অনুমতি দিন।</string>
