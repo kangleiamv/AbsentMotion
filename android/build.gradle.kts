@@ -40,7 +40,7 @@ android {
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = if (testCopy) "app.absentmotion.test" else if (testerBuild) "app.absentmotion.tester" else "app.absentmotion"
+        applicationId = if (testCopy) "mn.absentmotion.test" else if (testerBuild) "mn.absentmotion.tester" else "mn.absentmotion"
         if (testCopy) versionNameSuffix = "-test"
         manifestPlaceholders["appLabel"] = if (testCopy) "AbsentMotion Test" else if (testerBuild) "AbsentMotion Tester" else "AbsentMotion"
         minSdk = 33

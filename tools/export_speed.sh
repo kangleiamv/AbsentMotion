@@ -1,7 +1,7 @@
 #!/bin/sh
 . "$(dirname "$0")/env.sh"
 adb() { "$ADB" -s "${ANDROID_SERIAL:-emulator-5554}" "$@"; }
-PKG="${AM_PACKAGE:-app.absentmotion}"
+PKG="${AM_PACKAGE:-mn.absentmotion}"
 D=/sdcard/Android/data/$PKG/files
 SCENE="$1"; shift
 adb push "$SCENE" $D/perf.xml >/dev/null 2>&1
