@@ -148,6 +148,7 @@ internal object MeiteiLonFrontend {
 
     private fun intString(s: String): String = asciiDigits(s).dropWhile { it == '0' }.ifEmpty { "0" }
 
+    private val DIGIT_CLASS = DIGIT_ZEROS.joinToString("") { z -> "\\x{" + Integer.toHexString(z) + "}-\\x{" + Integer.toHexString(z + 9) + "}" }
     private val NUM_RE = Pattern.compile("[$DIGIT_CLASS]+(?:,[$DIGIT_CLASS]{2,3})*(?:\\.[$DIGIT_CLASS]+)?")
 
     fun expandNumbers(text: String): String {
@@ -185,7 +186,6 @@ internal object MeiteiLonFrontend {
     private val LETTERS: Set<Char> = MAPUM.keys + LONSUM.keys + setOf(ATIYA, LETTER_I, LETTER_UN, I_LONSUM)
     private val SPACE_CLASS = SPACE_CODES.joinToString("") { "\\x{" + Integer.toHexString(it) + "}" }
     private val HYPHEN_RE = Pattern.compile("(?<=[^$SPACE_CLASS])-(?=[^$SPACE_CLASS])")
-    private val DIGIT_CLASS = DIGIT_ZEROS.joinToString("") { z -> "\\x{" + Integer.toHexString(z) + "}-\\x{" + Integer.toHexString(z + 9) + "}" }
 
     fun cleanCharacters(text: String): String {
         val normalized = Normalizer.normalize(text, Normalizer.Form.NFC)

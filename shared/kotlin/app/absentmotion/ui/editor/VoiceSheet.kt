@@ -69,7 +69,7 @@ private var lastSpeed = 100
 private var lastPitch = 100
 private var lastManipuri = false
 private var lastSpeaker = "F"
-private var lastStyle = "NEWS"
+private var lastVoiceStyle = "NEWS"
 private const val ManipuriMaxChars = 500
 
 @Composable
@@ -85,7 +85,7 @@ internal fun VoiceSheet(state: EditorState, onClose: () -> Unit) {
     var pitch by remember { mutableStateOf(lastPitch) }
     var manipuri by remember { mutableStateOf(speech.manipuriAvailable && lastManipuri) }
     var speaker by remember { mutableStateOf(if (lastSpeaker in speech.manipuriSpeakers) lastSpeaker else speech.manipuriSpeakers.firstOrNull() ?: "F") }
-    var style by remember { mutableStateOf(if (lastStyle in speech.manipuriStyles) lastStyle else speech.manipuriStyles.firstOrNull() ?: "NEWS") }
+    var style by remember { mutableStateOf(if (lastVoiceStyle in speech.manipuriStyles) lastVoiceStyle else speech.manipuriStyles.firstOrNull() ?: "NEWS") }
     var installed by remember { mutableStateOf(speech.manipuriInstalled()) }
     var progress by remember { mutableStateOf(0f) }
     var downloading by remember { mutableStateOf(false) }
@@ -93,7 +93,7 @@ internal fun VoiceSheet(state: EditorState, onClose: () -> Unit) {
     var message by remember { mutableStateOf("") }
     var job by remember { mutableStateOf<Job?>(null) }
     var previewJob by remember { mutableStateOf<Job?>(null) }
-    DisposableEffect(Unit) { onDispose { lastText = text; lastManipuri = manipuri; lastSpeaker = speaker; lastStyle = style } }
+    DisposableEffect(Unit) { onDispose { lastText = text; lastManipuri = manipuri; lastSpeaker = speaker; lastVoiceStyle = style } }
 
     val styles = speech.manipuriStyles
     val speakers = speech.manipuriSpeakers.ifEmpty { listOf("F", "M") }
@@ -108,7 +108,7 @@ internal fun VoiceSheet(state: EditorState, onClose: () -> Unit) {
         lastText = text
         lastManipuri = manipuri
         lastSpeaker = speaker
-        lastStyle = style
+        lastVoiceStyle = style
         lastSpeed = speed
         lastPitch = pitch
         if (!manipuri) voice?.let { lastVoice = it.id }
